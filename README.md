@@ -1,15 +1,49 @@
+<div align="center">
+
 # snow-globe
 
 snow-globe is a personal internet TV station. You don't choose what is on, and that is the point.
 
 **Tune in at [tv.brezgis.com](https://tv.brezgis.com).**
 
-![A station bump, in which the camera moves in on a snow globe that holds the whole TV station](docs/demo.webp)
+<img src="docs/demo.webp" alt="A station bump, in which the camera moves in on a snow globe that holds the whole TV station" width="100%">
 
-| | |
-|---|---|
-| ![The printed program guide opening over the broadcast](docs/guide.webp)<br>The snow-guide button lifts the program guide over whatever is on. | ![A television showing colour bars in a snowy field at night](docs/snowfield.webp)<br>One bump leaves a television outside overnight. |
-| ![A deep-sea jellyfish with a caption beside it](docs/jellyfish.webp)<br>Another one checks in on a jellyfish 3,700 meters down. | ![A lake of lava glowing under smoke](docs/lava.webp)<br>This one watches a lake of lava at the top of Kīlauea. |
+</div>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+
+<img src="docs/guide.webp" alt="The printed program guide opening over the broadcast" width="100%">
+
+The snow-guide button lifts the program guide over whatever is on.
+
+</td>
+<td width="50%" align="center" valign="top">
+
+<img src="docs/snowfield.webp" alt="A television showing colour bars in a snowy field at night" width="100%">
+
+One bump leaves a television outside overnight.
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+
+<img src="docs/jellyfish.webp" alt="A deep-sea jellyfish with a caption beside it" width="100%">
+
+Another one checks in on a jellyfish 3,700 meters down.
+
+</td>
+<td width="50%" align="center" valign="top">
+
+<img src="docs/lava.webp" alt="A lake of lava glowing under smoke" width="100%">
+
+This one watches a lake of lava at the top of Kīlauea.
+
+</td>
+</tr>
+</table>
 
 It plays curated YouTube playlists on a clock, so everyone who is watching sees the same thing at the same moment,
 with Adult Swim-style bumps between the videos. The programming changes with the time of day and is reshuffled
