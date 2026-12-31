@@ -1,165 +1,104 @@
-# snow-globe ❄
+# snow-globe
 
-A personal internet TV station. You don't choose — that's the point.
+snow-globe is a personal internet TV station. You don't choose what is on, and that is the point.
 
-Curated YouTube playlists, time-synced so everyone watching sees the same thing. Adult Swim-style bump cards between videos. Different programming by time of day. Reshuffled daily. No algorithm, no recommendations, no feed. Just television.
+**Tune in at [tv.brezgis.com](https://tv.brezgis.com).**
 
-**Live at [tv.brezgis.com](https://tv.brezgis.com).**
+![A station bump, in which the camera moves in on a snow globe that holds the whole TV station](docs/demo.webp)
 
-![snow-globe mid-broadcast — afternoon block](docs/screenshot.png)
+| | |
+|---|---|
+| ![The printed program guide opening over the broadcast](docs/guide.webp)<br>The snow-guide button lifts the program guide over whatever is on. | ![A television showing colour bars in a snowy field at night](docs/snowfield.webp)<br>One bump leaves a television outside overnight. |
+| ![A deep-sea jellyfish with a caption beside it](docs/jellyfish.webp)<br>Another one checks in on a jellyfish 3,700 meters down. | ![A lake of lava glowing under smoke](docs/lava.webp)<br>This one watches a lake of lava at the top of Kīlauea. |
 
-## The idea
+It plays curated YouTube playlists on a clock, so everyone who is watching sees the same thing at the same moment,
+with Adult Swim-style bumps between the videos. The programming changes with the time of day and is reshuffled
+every day.
 
-Everything is separate now. You scroll alone, you choose alone, your feed is yours and nobody else's. snow-globe is a tiny act of resistance: a shared broadcast where you tune in and watch whatever's on, like we used to.
+Everything is separate now. You scroll alone, you choose alone, and your feed is yours and nobody else's.
+snow-globe is a tiny act of resistance, a shared broadcast where everybody watches whatever is on, the way television used to work. If
+you and a stranger both open the page at 10:47 PM on a Tuesday, you are watching the same video at the same
+timestamp.
 
-The playlist is deterministic and keyed to the clock. No server, no streaming — just math. If you and a stranger both open the page at 10:47 PM on a Tuesday, you're watching the same video at the same timestamp.
+## What's on
 
-## Schedule
+| Block | Hours | What it plays |
+|---|---|---|
+| Dead Hours | 2–8 AM | NRK-style slow TV trains, a seven-hour London canal, the Apollo 11 moonwalk, Pages from Ceefax, rain at night |
+| Morning | 8 AM–12 PM | People making things (Haanstra's *Glas*, *Chairmaker*, Shoji Hamada, bookbinding), Painlevé, Zoo Quest, Mister Rogers, Rambalac walks |
+| Afternoon | 12–6 PM | James Burke's Connections, Bell Labs and AT&T Archives, BBC Open University, Eames, Kievnauchfilm |
+| Evening | 6–10 PM | Feynman, Sagan, Alan Watts, *Disappearing World*, Les Blank, Herzog, Nina Simone, Coltrane, Alice Coltrane, Monk, a few Tiny Desks |
+| Late Night | 10 PM–2 AM | Chris Marker, Švankmajer, Maya Deren, Brakhage, Fischinger, McLaren, Norstein, Zagreb Film, Nam June Paik, vintage Sesame Street |
 
-| Block | Hours | Vibe | What's on |
-|-------|-------|------|-----------|
-| 🌑 Dead Hours | 2–8 AM | Ambient | NRK-style slow TV trains, a seven-hour London canal, the Apollo 11 moonwalk, Pages from Ceefax, rain at night |
-| ☀️ Morning | 8 AM–12 PM | Gentle | People making things (Haanstra's *Glas*, *Chairmaker*, Shoji Hamada, bookbinding), Painlevé, Zoo Quest, Mister Rogers, Rambalac walks |
-| 🌤️ Afternoon | 12–6 PM | Interesting | James Burke's Connections, Bell Labs & AT&T Archives, BBC Open University, Eames, Kievnauchfilm |
-| 🌆 Evening | 6–10 PM | Curated gems | Feynman, Sagan, Alan Watts, *Disappearing World*, Les Blank, Herzog, Nina Simone, Coltrane, Alice Coltrane, Monk, a few Tiny Desks |
-| 🌙 Late Night | 10 PM–2 AM | Strange & beautiful | Chris Marker, Švankmajer, Maya Deren, Brakhage, Fischinger, McLaren, Norstein, Zagreb Film, Nam June Paik, vintage Sesame Street |
+That is 137 videos and a little over 82 hours. The **snow-guide** button at the bottom left lifts a printed program
+guide over the video, with the real schedule for the rest of this block and the next two.
 
-**137 videos. 80+ hours of content.** Reshuffled daily — same videos, new order each day. Durations are exact (checked against YouTube), because the whole schedule is computed from them.
+The station prefers primary sources to commentary. It shows the Feynman lecture itself and not a video essay about
+Feynman. It also likes things you would never search for, and it lets a 45-second Sesame Street typewriter
+animation sit next to a 28-minute Chris Marker film.
 
-## Quickstart
+## How it works
 
-Pure static site — no build step, no dependencies. It just needs a local server (the YouTube embed API doesn't like `file://`):
+There is no backend, no database, and no streaming server. The only server is the clock. The page picks the
+block for the current time, shuffles its playlist with today's date as the seed, works out the position from the
+seconds since the block started, and asks YouTube to play that video from that second. Every duration in the
+playlists is exact, because the whole schedule is computed from them.
 
-```bash
+The bumps are short produced films, each exactly 12.000 seconds long. They use public-domain
+footage (Fred Ott's 1894 sneeze, Market Street in 1906, a jellyfish 3,700 meters down, a lava lake), small 3D set
+pieces made in Blender, and plain type on black. Their order is seeded by the date too, so everyone sees the same
+bump at the same moment.
+
+> *"you're watching a website pretend to be a TV. we're both okay with this."*
+
+## Run it
+
+It is a pure static site, but the YouTube embed doesn't like `file://`, so it needs a local server.
+
+```sh
 git clone https://github.com/brezgis/snow-globe.git
 cd snow-globe
 python3 -m http.server 8765
 # open http://localhost:8765
 ```
 
-## Curation philosophy
+`python3 tv-guide.py` prints the day's schedule with the same shuffle as the page, and `--bumps` also names the
+bump after each program.
 
-**Primary sources over commentary.** The Feynman lecture itself, not a video essay about Feynman. The Švankmajer film, not a YouTuber explaining Švankmajer. The actual 1953 Bell Labs transistor documentary, not a retrospective about it.
+<details>
+<summary>Adding a video</summary>
 
-**Things you'd never search for.** The best things you'll ever see are things you didn't look for. snow-globe is what happens when someone with taste just leaves the TV on and you walk into the room.
-
-**Short pieces welcome.** A 45-second Sesame Street typewriter animation belongs next to a 28-minute Chris Marker film. The variety is the point.
-
-## How it works
-
-```
-┌──────────────────────────────────────────┐
-│  Browser opens snow-globe                │
-│  ↓                                       │
-│  What time is it? → Pick time block      │
-│  ↓                                       │
-│  Shuffle playlist (seeded by today's     │
-│  date — deterministic, same for everyone)│
-│  ↓                                       │
-│  Calculate position in playlist from     │
-│  elapsed seconds since block start       │
-│  ↓                                       │
-│  Load YouTube video, seek to exact spot  │
-│  ↓                                       │
-│  Between videos: show bump card          │
-│  (black screen, white text, 12 seconds)  │
-│  ↓                                       │
-│  Repeat                                  │
-└──────────────────────────────────────────┘
-```
-
-No backend. No database. No streaming server. Pure static site — HTML, CSS, JS, and JSON playlist files. The "server" is the clock.
-
-## Bumps
-
-12-second interstitials between videos, in the spirit of Adult Swim bumps. The ones that air are short produced films in `bumps/`: public-domain footage with captions (Fred Ott's 1894 sneeze, Market Street in 1906, a jellyfish 3,700 meters down, a lava lake, a 1961 remote control), small 3D set pieces made in Blender (the whole station inside a snow globe, a television left in a snowy field, a toy train), and plain type on black. Every one is exactly 12.000 seconds, because the schedule is computed from that number. Which bump airs in which slot is a shuffle seeded by the block's start date, the same way the playlist is, so everyone sees the same bump at the same moment.
-
-Sources, licenses and build steps are in [`bumps/CREDITS.md`](bumps/CREDITS.md). The music and sound are synthesized by `bumps/src/music.py`.
-
-The original bumps, drawn live in the browser with synthesized sound, are still in `bumps.js`. One of them (the text card, with copy from `bumps.json`) stands in whenever a film cannot be loaded.
-
-Watch them all in the **bump reel** at [`/bumps.html`](https://tv.brezgis.com/bumps.html) (play all, shuffle, fullscreen). From the channel, it's hidden: open the snow-guide and click its logo three times. On the channel itself, preview one with `/#bump=station`, or run `testBump('station')` in the console (`listBumps()` lists them, `bumpSchedule()` shows the order for the current block).
-
-The **snow-guide** button (bottom left) lifts a printed program guide over the video: the real schedule for the rest of this block and the next two.
-
-> *"you're watching a website pretend to be a TV. we're both okay with this."*
->
-> *"nobody chose this. that's the point."*
->
-> *"it's 2:47 AM. this stays between us."*
->
-> *"the best things you'll ever see are things you didn't search for."*
-
-## File structure
-
-```
-snow-globe/
-├── index.html              # The page
-├── style.css               # CRT aesthetic, scanlines, vignette
-├── app.js                  # Schedule logic, YouTube player, bumps
-├── bumps.js                # Bump runtime: the video player + the live-drawn originals
-├── bumps/                  # The bumps that air: *.mp4, posters, manifest.js, CREDITS.md
-│   └── src/                # build.py, music.py, Blender scenes, source fetcher
-├── bumps.json              # Text-card pools (general + per-block)
-├── playlists/
-│   ├── morning.json        # ☀️ Nature, cooking, crafts
-│   ├── afternoon.json      # 🌤️ Docs, essays, educational
-│   ├── evening.json        # 🌆 Lectures, music, concerts
-│   ├── latenight.json      # 🌙 Art films, animation, weird
-│   └── deadhours.json      # 🌑 Ambient, slow TV, rain
-├── tv-guide.py             # Generates daily TV Guide schedule
-├── content-ideas.md        # Brainstorm list for future content
-├── video-curation.md       # Curated video notes with sources
-└── README.md
-```
-
-## Adding videos
-
-Edit the JSON files in `playlists/`. Each entry:
+Edit the JSON files in `playlists/`. Each entry has the YouTube ID, a title, and the exact length in seconds.
 
 ```json
 { "id": "dQw4w9WgXcQ", "title": "Something Familiar", "duration": 212 }
 ```
 
-- `id` — YouTube video ID (from the URL after `v=`)
-- `title` — Human-readable title
-- `duration` — Length in seconds
+Check first that the video can be embedded. This prints 200 when it can, and 401 or 404 when it can't.
 
-### Verify before adding
-
-Check if a video is embeddable:
-```bash
+```sh
 curl -s -o /dev/null -w "%{http_code}" \
   "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VIDEO_ID&format=json"
-# 200 = good, 401/404 = dead or not embeddable
 ```
 
-## Deploy
+</details>
 
-Push to GitHub Pages or drop on any static file server. No build step, no dependencies, no framework.
+<details>
+<summary>Working on the bumps</summary>
 
-```bash
-# GitHub Pages: just push to a repo with Pages enabled
-git push origin main
-```
+The films, their posters, and their manifest are in `bumps/`, and `bumps/src/` holds the build script, the
+Blender scenes, and `music.py`, which synthesizes the music and sound. The original bumps, drawn live in the
+browser, are still in `bumps.js`, and one of them stands in whenever a film can't be loaded.
 
-## TV Guide
+On the channel itself, `/#bump=station` previews one bump. In the console, `listBumps()` lists them,
+`testBump('station')` runs one, and `bumpSchedule()` shows the order for the current block. There is also a bump
+reel, but it is hidden in the snow-guide for you to find.
 
-`tv-guide.py` generates a daily schedule showing what's playing when. Matches the same shuffle algorithm as the web app.
+</details>
 
-```bash
-python3 tv-guide.py
-python3 tv-guide.py --bumps   # also name the bump after each program
-```
+## Credits and licence
 
-## Built with
-
-- YouTube IFrame API
-- CSS (scanlines, vignette, CRT glow)
-- Space Mono + Inter (fonts)
-- A clock
-- Taste
-
----
+The code is [MIT licensed](LICENSE). The videos play through the YouTube embed and belong to their makers. The
+sources and licences of the bump footage are in [`bumps/CREDITS.md`](bumps/CREDITS.md). The typefaces are Space Mono and Inter.
 
 *the signal is the show.*
